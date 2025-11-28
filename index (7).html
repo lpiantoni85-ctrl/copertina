@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinePop - Catalog</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+      color: #f0e6d2;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      border-bottom: 2px solid #d2ba4c;
+      padding-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      color: #d2ba4c;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      color: #b8a86f;
+    }
+
+    .info {
+      background: rgba(210, 186, 76, 0.1);
+      border: 2px solid #d2ba4c;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 40px;
+    }
+
+    .info h2 {
+      color: #d2ba4c;
+      margin-bottom: 15px;
+    }
+
+    .info p {
+      margin: 10px 0;
+      line-height: 1.6;
+    }
+
+    .info .highlight {
+      background: #d2ba4c;
+      color: #0a0e27;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .cards-section {
+      margin-bottom: 40px;
+    }
+
+    .cards-section h3 {
+      color: #d2ba4c;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #d2ba4c;
+      color: #0a0e27;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #f0e6d2;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(210, 186, 76, 0.3);
+    }
+
+    .btn-print {
+      background: #1DB954;
+    }
+
+    .btn-print:hover {
+      background: #1ed760;
+    }
+
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .film-item {
+      background: rgba(210, 186, 76, 0.05);
+      border: 1px solid #d2ba4c;
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .film-item:hover {
+      background: rgba(210, 186, 76, 0.15);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(210, 186, 76, 0.2);
+    }
+
+    .film-item a {
+      text-decoration: none;
+      color: #f0e6d2;
+      display: block;
+    }
+
+    .film-item strong {
+      font-size: 1.1rem;
+      color: #d2ba4c;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .film-item .year {
+      color: #b8a86f;
+      font-size: 0.95rem;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid #d2ba4c;
+      color: #b8a86f;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .films-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎬 CinePop</h1>
+      <p>La tua collezione interattiva di film</p>
+    </div>
+
+    <div class="info">
+      <h2>📋 Come funziona?</h2>
+      <p>
+        <span class="highlight">1. Stampa le carte</span> - Clicca il pulsante qui sotto per stampare tutte le carte A9 con QR code
+      </p>
+      <p>
+        <span class="highlight">2. Inquadra con il telefono</span> - Apri la fotocamera del telefono e inquadra il QR code sulla carta
+      </p>
+      <p>
+        <span class="highlight">3. Leggi le informazioni</span> - Si aprirà la pagina del film con tutti i dettagli, citazioni, curiosità e colonna sonora con link a Spotify e YouTube
+      </p>
+    </div>
+
+    <div class="action-buttons">
+      <a href="carte_cinepop.html" class="btn btn-print">🖨️ Stampa le carte A9</a>
+      <a href="#films" class="btn">📚 Visualizza tutti i film</a>
+    </div>
+
+    <div class="cards-section">
+      <h3 id="films">📽️ I nostri film (43)</h3>
+      <div class="films-grid">
+        <div class="film-item">
+          <a href="film/joker.html">
+            <strong>Joker</strong>
+            <span class="year">2019 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/coco.html">
+            <strong>Coco</strong>
+            <span class="year">2017 • Animazione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/a-star-is-born.html">
+            <strong>A Star is Born</strong>
+            <span class="year">2018 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/avengers-endgame.html">
+            <strong>Avengers Endgame</strong>
+            <span class="year">2019 • Azione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/minority-report.html">
+            <strong>Minority Report</strong>
+            <span class="year">2002 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/ricomincio-da-capo.html">
+            <strong>Ricomincio da capo</strong>
+            <span class="year">1993 • Commedia</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/il-quinto-elemento.html">
+            <strong>Il quinto elemento</strong>
+            <span class="year">1997 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/seven.html">
+            <strong>Seven</strong>
+            <span class="year">1995 • Thriller</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/kill-bill-volume-2.html">
+            <strong>Kill Bill Volume 2</strong>
+            <span class="year">2004 • Azione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/jumanji.html">
+            <strong>Jumanji</strong>
+            <span class="year">1995 • Avventura</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/speed.html">
+            <strong>Speed</strong>
+            <span class="year">1994 • Azione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/armageddon.html">
+            <strong>Armageddon</strong>
+            <span class="year">1998 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/lattimo-fuggente.html">
+            <strong>L'attimo fuggente</strong>
+            <span class="year">1989 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/gremlins.html">
+            <strong>Gremlins</strong>
+            <span class="year">1984 • Horror</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/il-miglio-verde.html">
+            <strong>Il miglio verde</strong>
+            <span class="year">1999 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/psycho.html">
+            <strong>Psycho</strong>
+            <span class="year">1960 • Horror</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/titanic.html">
+            <strong>Titanic</strong>
+            <span class="year">1997 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/avatar.html">
+            <strong>Avatar</strong>
+            <span class="year">2009 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/i-goonies.html">
+            <strong>I Goonies</strong>
+            <span class="year">1985 • Avventura</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/jurassic-park.html">
+            <strong>Jurassic Park</strong>
+            <span class="year">1993 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/ritorno-al-futuro.html">
+            <strong>Ritorno al futuro</strong>
+            <span class="year">1985 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/harry-potter-e-la-pietra-filosofale.html">
+            <strong>Harry Potter e la pietra filosofale</strong>
+            <span class="year">2001 • Fantasy</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/toy-story.html">
+            <strong>Toy Story</strong>
+            <span class="year">1995 • Animazione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/mamma-ho-perso-laereo.html">
+            <strong>Mamma ho perso l'aereo</strong>
+            <span class="year">1990 • Commedia</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/ghost.html">
+            <strong>Ghost</strong>
+            <span class="year">1990 • Romantico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/men-in-black.html">
+            <strong>Men in Black</strong>
+            <span class="year">1997 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/matrix.html">
+            <strong>Matrix</strong>
+            <span class="year">1999 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/il-sesto-senso.html">
+            <strong>Il sesto senso</strong>
+            <span class="year">1999 • Horror</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/la-vita-è-bella.html">
+            <strong>La vita è bella</strong>
+            <span class="year">1997 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/il-re-leone.html">
+            <strong>Il re leone</strong>
+            <span class="year">1994 • Animazione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/bianco-rosso-e-verdone.html">
+            <strong>Bianco rosso e Verdone</strong>
+            <span class="year">1981 • Commedia</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/mediterraneo.html">
+            <strong>Mediterraneo</strong>
+            <span class="year">1991 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/pirati-dei-caraibi-la-maledizione-della-prima-luna.html">
+            <strong>Pirati dei Caraibi La maledizione della prima luna</strong>
+            <span class="year">2003 • Avventura</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/il-cavaliere-oscuro.html">
+            <strong>Il cavaliere oscuro</strong>
+            <span class="year">2008 • Azione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/inception.html">
+            <strong>Inception</strong>
+            <span class="year">2010 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/interstellar.html">
+            <strong>Interstellar</strong>
+            <span class="year">2014 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/tre-uomini-e-una-gamba.html">
+            <strong>Tre uomini e una gamba</strong>
+            <span class="year">1997 • Commedia</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/mrs-doubtfire.html">
+            <strong>Mrs Doubtfire</strong>
+            <span class="year">1993 • Commedia</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/truman-show.html">
+            <strong>Truman Show</strong>
+            <span class="year">1998 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/hunger-games.html">
+            <strong>Hunger Games</strong>
+            <span class="year">2012 • Fantascienza</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/alla-ricerca-di-nemo.html">
+            <strong>Alla ricerca di Nemo</strong>
+            <span class="year">2003 • Animazione</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/romanzo-criminale.html">
+            <strong>Romanzo criminale</strong>
+            <span class="year">2005 • Drammatico</span>
+          </a>
+        </div>
+        <div class="film-item">
+          <a href="film/bomber.html">
+            <strong>Bomber</strong>
+            <span class="year">1982 • Commedia</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💫 CinePop - Discover, Share, Enjoy Cinema 💫</p>
+      <p style="margin-top: 10px; font-size: 0.9rem;">Scansiona i QR code dalle carte per scoprire tutte le informazioni sui film</p>
+    </div>
+  </div>
+</body>
+</html>
